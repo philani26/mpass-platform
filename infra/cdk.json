@@ -1,0 +1,13 @@
+{
+  "app": "npx tsx bin/orbit.ts",
+  "profile": "orbit",
+  "watch": {
+    "include": ["bin/**", "lib/**", "server/**"]
+  },
+  "context": {
+    "region": "eu-north-1",
+    "adminEmail": "admin@orbit.local",
+    "temporaryPublicHttps": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  }
+}

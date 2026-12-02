@@ -1,0 +1,26 @@
+# Java / Maven
+orbit-api/target/
+orbit-api/data/
+
+# Angular / Node
+orbit-portal/node_modules/
+orbit-portal/dist/
+orbit-portal/.angular/
+
+# AWS CDK (infra/)
+infra/node_modules/
+infra/cdk.out/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+*.local
+
+# Local run logs
+*.log

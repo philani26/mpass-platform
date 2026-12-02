@@ -1,0 +1,11 @@
+# Tests: in-memory H2 in PostgreSQL mode, same Flyway migrations as production.
+spring:
+  datasource:
+    url: jdbc:h2:mem:orbit;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+
+orbit:
+  storage-dir: ./target/test-uploads
+  admin-email: admin@test.local
+  admin-password: Admin!12345

@@ -1,0 +1,26 @@
+{
+  "name": "orbit-infra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS infrastructure for Orbit (CDK): OrbitServer (backend), OrbitWeb (frontend).",
+  "scripts": {
+    "cdk": "cdk",
+    "typecheck": "tsc --noEmit",
+    "synth": "cdk synth --strict",
+    "diff": "cdk diff",
+    "build:web": "npm --prefix ../orbit-portal run build",
+    "deploy:server": "cdk deploy OrbitServer",
+    "deploy:web": "npm run build:web && cdk deploy OrbitWeb",
+    "deploy:all": "npm run build:web && cdk deploy --all"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "aws-cdk": "2.1149.0",
+    "tsx": "4.23.15",
+    "typescript": "~5.6.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.8.1"
+  }
+}

@@ -1,0 +1,227 @@
+/* Orbit portal — design system: "SaaS high-tech boutique" (navy + burnt orange, Plus Jakarta Sans, light-first).
+   Tokens live in Bootstrap variables + CSS custom properties; components use classes, never raw hex. */
+
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+
+// ---------- Tokens ----------
+$primary: #C2410C;          // burnt orange (CTA, links, active); 5.2:1 on white
+$secondary: #475569;        // slate (secondary text, neutral buttons)
+$success: #16A34A;
+$danger: #DC2626;
+$warning: #D97706;
+$info: #0284C7;
+$dark: #0F172A;             // navy (sidebar, headings)
+$body-bg: #F8FAFC;
+$body-color: #0F172A;
+$border-color: #E2E8F0;
+$font-family-sans-serif: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-size-base: 0.95rem;
+$line-height-base: 1.6;
+$headings-font-weight: 700;
+$headings-color: $dark;
+$border-radius: .625rem;
+$border-radius-sm: .5rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.25rem;
+$link-decoration: none;
+$link-hover-decoration: none;
+$card-border-color: $border-color;
+$card-cap-bg: #fff;
+$input-border-color: #CBD5E1;
+$input-focus-border-color: $primary;
+$input-focus-box-shadow: 0 0 0 .25rem rgba($primary, .18);
+$input-padding-y: .6rem;
+$input-padding-x: .85rem;
+$btn-padding-y: .55rem;
+$btn-padding-x: 1.1rem;
+$btn-font-weight: 600;
+$btn-focus-box-shadow: 0 0 0 .25rem rgba($primary, .25);
+$table-hover-bg: #FFF9F4;
+$enable-shadows: false;
+$enable-negative-margins: true;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --mp-navy: #{$dark};
+  --mp-primary: #{$primary};
+  --mp-gradient: linear-gradient(135deg, #C2410C 0%, #EA580C 100%);
+  --mp-gradient-soft: linear-gradient(135deg, rgba(249, 115, 22, .08) 0%, rgba(251, 146, 60, .04) 100%);
+  --mp-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+  --mp-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+  --mp-shadow-lg: 0 20px 48px rgba(15, 23, 42, .12);
+  --mp-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+// ---------- Base ----------
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, .page-title { letter-spacing: -.02em; }
+a, button, [role="button"], .table-hover tbody tr { cursor: pointer; }
+:focus-visible { outline: 3px solid rgba($primary, .45); outline-offset: 2px; border-radius: .4rem; }
+.btn, .form-control, .form-select { min-height: 44px; }
+.btn-sm { min-height: 36px; }
+.btn, .card, .nav-link, .list-group-item-action, a { transition: color .2s var(--mp-ease), background-color .2s var(--mp-ease), border-color .2s var(--mp-ease), box-shadow .2s var(--mp-ease), transform .2s var(--mp-ease); }
+
+// Gradient primary buttons with a gentle lift.
+.btn-primary { background: var(--mp-gradient); border: 0; box-shadow: 0 4px 12px rgba(234, 88, 12, .18); }
+.btn-primary:hover, .btn-primary:focus { background: var(--mp-gradient); filter: brightness(1.05); box-shadow: 0 8px 18px rgba(234, 88, 12, .24); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0) scale(.98); }
+.btn-primary:disabled { box-shadow: none; transform: none; }
+.btn-outline-secondary { border-color: $border-color; color: $secondary; background: #fff; }
+.btn-outline-secondary:hover { background: #F1F5F9; border-color: #CBD5E1; color: $dark; }
+
+.app-brand { font-weight: 800; letter-spacing: -.03em; color: $dark; display: inline-flex; align-items: center; gap: .5rem; }
+.app-brand .mark { width: 2rem; height: 2rem; border-radius: .6rem; background: var(--mp-gradient); display: inline-grid; place-items: center; color: #fff; font-size: 1rem; box-shadow: 0 4px 12px rgba(234, 88, 12, .3); }
+
+.page-title { font-weight: 800; margin: 0; }
+.page-sub { color: $secondary; margin: .25rem 0 0; }
+.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; color: $primary; }
+.kicker-pill { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border-radius: 999px; background: rgba($primary, .08); color: $primary; font-size: .8rem; font-weight: 600; }
+.pulse-dot { width: .5rem; height: .5rem; border-radius: 50%; background: $success; box-shadow: 0 0 0 0 rgba($success, .5); animation: mp-pulse 2s infinite; }
+
+// ---------- Cards, stats, icon tiles ----------
+.card { border-color: $border-color; box-shadow: var(--mp-shadow-sm); border-radius: $border-radius-lg; }
+.card-header { border-bottom-color: $border-color; padding: 1rem 1.25rem; }
+.card-lift:hover { box-shadow: var(--mp-shadow); transform: translateY(-2px); border-color: #CBD5E1; }
+.card-stat { padding: 1.25rem; }
+.card-stat .value { font-size: 1.85rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: $dark; }
+.card-stat .label { color: $secondary; font-size: .85rem; font-weight: 500; }
+.icon-tile { width: 2.75rem; height: 2.75rem; border-radius: .8rem; display: inline-grid; place-items: center; background: rgba($primary, .09); color: $primary; font-size: 1.25rem; flex: none; }
+.icon-tile.success { background: rgba($success, .1); color: $success; }
+.icon-tile.warning { background: rgba($warning, .12); color: $warning; }
+.icon-tile.info { background: rgba($info, .1); color: $info; }
+.icon-tile.violet { background: rgba(#7C3AED, .1); color: #7C3AED; }
+
+// ---------- Empty states ----------
+.empty-state { text-align: center; padding: 3rem 1.5rem; color: $secondary; }
+.empty-state .icon-tile { width: 3.5rem; height: 3.5rem; font-size: 1.6rem; margin-bottom: .75rem; }
+.empty-state h3 { font-size: 1rem; font-weight: 700; color: $dark; margin-bottom: .25rem; }
+
+// ---------- Console shell ----------
+.console { display: flex; min-height: 100vh; }
+.console-sidebar { width: 264px; flex: none; background: $dark; color: #CBD5E1; padding: 1.25rem .9rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+.console-sidebar .app-brand { color: #fff; }
+.console-sidebar .nav-section { text-transform: uppercase; font-size: .68rem; letter-spacing: .12em; color: #64748B; font-weight: 700; padding: 1.1rem .8rem .35rem; }
+.console-sidebar .nav-link { color: #CBD5E1; border-radius: .6rem; padding: .55rem .8rem; display: flex; gap: .7rem; align-items: center; font-weight: 500; font-size: .9rem; min-height: 40px; }
+.console-sidebar .nav-link i { font-size: 1.05rem; opacity: .85; }
+.console-sidebar .nav-link:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.console-sidebar .nav-link.active { background: rgba(249, 115, 22, .14); color: #fff; box-shadow: inset 3px 0 0 #FB923C; }
+.console-sidebar .sidebar-card { margin-top: auto; padding: 1rem; border-radius: .9rem; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); font-size: .82rem; }
+.console-main { flex: 1; min-width: 0; }
+.console-topbar { background: rgba(255, 255, 255, .85); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid $border-color; position: sticky; top: 0; z-index: 1020; }
+.console-content { padding: 1.5rem; max-width: 1400px; }
+@media (min-width: 992px) { .console-content { padding: 2rem 2.25rem; } }
+.sidebar-backdrop { display: none; }
+@media (max-width: 991.98px) {
+  .console-sidebar { position: fixed; left: 0; z-index: 1040; transform: translateX(-100%); transition: transform .25s var(--mp-ease); }
+  .console-sidebar.open { transform: none; box-shadow: var(--mp-shadow-lg); }
+  .sidebar-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, .4); z-index: 1030; }
+}
+
+.welcome-banner { position: relative; overflow: hidden; border-radius: $border-radius-xl; padding: 1.75rem 2rem; color: #fff; background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .18), transparent 40%), radial-gradient(circle at 100% 0%, rgba(249, 115, 22, .45), transparent 55%), linear-gradient(135deg, #0F172A 0%, #1E293B 100%); box-shadow: var(--mp-shadow); }
+.welcome-banner .text-muted-light { color: rgba(255, 255, 255, .75); }
+.welcome-banner .btn-light { font-weight: 600; }
+
+// ---------- Tables ----------
+.table { --bs-table-bg: transparent; margin-bottom: 0; }
+.table > :not(caption) > * > * { padding: .85rem 1rem; border-bottom-color: #EEF2F7; }
+.table thead th { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #64748B; font-weight: 700; background: #F8FAFC; border-bottom: 1px solid $border-color; white-space: nowrap; }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.avatar { width: 2.25rem; height: 2.25rem; border-radius: .7rem; object-fit: cover; background: #E2E8F0; display: inline-grid; place-items: center; font-weight: 700; font-size: .8rem; color: $secondary; flex: none; }
+.avatar.round { border-radius: 50%; }
+.search-box { position: relative; max-width: 360px; flex: 1 1 240px; }
+.search-box i { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: #94A3B8; }
+.search-box .form-control { padding-left: 2.4rem; background: #fff; }
+
+// ---------- Soft badges ----------
+.badge-soft { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border-radius: 999px; font-weight: 600; font-size: .75rem; border: 1px solid transparent; }
+.badge-soft::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; opacity: .8; }
+@each $name, $color in ("primary": $primary, "success": $success, "danger": $danger, "warning": $warning, "info": $info, "secondary": #64748B) {
+  .badge-soft-#{$name} { background: rgba($color, .1); color: darken($color, 8%); border-color: rgba($color, .18); }
+}
+
+// ---------- Forms ----------
+.form-label { font-weight: 600; font-size: .87rem; color: #334155; }
+.form-text { color: #64748B; }
+.form-control::placeholder { color: #94A3B8; }
+.form-control:disabled, .form-select:disabled { background-color: #F1F5F9; color: #64748B; }
+
+// ---------- Auth (split screen) ----------
+.auth-split { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+@media (min-width: 992px) { .auth-split { grid-template-columns: 1.05fr 1fr; } }
+.auth-aside { display: none; position: relative; overflow: hidden; color: #fff; padding: 3rem; background: radial-gradient(circle at 15% 5%, rgba(249, 115, 22, .32), transparent 40%), radial-gradient(circle at 90% 95%, rgba(245, 158, 11, .14), transparent 45%), #0F172A; }
+@media (min-width: 992px) { .auth-aside { display: flex; flex-direction: column; justify-content: space-between; } }
+.auth-aside h2 { color: #fff; font-weight: 800; font-size: 2.1rem; line-height: 1.2; }
+.auth-aside .point { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.1rem; }
+.auth-aside .point .icon-tile { background: rgba(255, 255, 255, .12); color: #fff; }
+.auth-aside .text-muted-light { color: rgba(255, 255, 255, .72); }
+.auth-panel { display: grid; place-items: center; padding: 2.5rem 1.25rem; background: #fff; }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-card h1 { font-weight: 800; font-size: 1.75rem; }
+
+// ---------- Public site ----------
+.site-nav { background: rgba(255, 255, 255, .8) !important; backdrop-filter: saturate(180%) blur(14px); }
+.site-nav .nav-link { font-weight: 500; color: #334155; border-radius: .5rem; padding: .5rem .8rem !important; }
+.site-nav .nav-link:hover, .site-nav .nav-link.active { color: $primary; background: rgba($primary, .06); }
+
+.hero { position: relative; overflow: hidden; padding: 5.5rem 0 4.5rem; background: radial-gradient(800px 400px at 10% 0%, rgba(249, 115, 22, .09), transparent 60%), radial-gradient(600px 400px at 100% 20%, rgba(245, 158, 11, .07), transparent 60%), #F8FAFC; }
+.hero h1 { font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.hero .lead { color: #475569; }
+.text-gradient { background: var(--mp-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+// Phone mockup with mini app tiles (pure CSS, no images).
+.phone { width: 290px; margin: 0 auto; border-radius: 2.6rem; padding: .75rem; background: #0F172A; box-shadow: var(--mp-shadow-lg), 0 0 0 1px rgba(15, 23, 42, .08); }
+.phone-screen { border-radius: 2rem; background: #F8FAFC; padding: 1.25rem 1rem 1.5rem; min-height: 520px; }
+.phone-screen .balance { border-radius: 1.1rem; padding: 1rem; color: #fff; background: var(--mp-gradient); }
+.app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem .5rem; }
+.app-grid .app { text-align: center; font-size: .68rem; font-weight: 600; color: #334155; }
+.app-grid .app span { width: 2.9rem; height: 2.9rem; border-radius: .9rem; display: grid; place-items: center; margin: 0 auto .3rem; font-size: 1.2rem; color: #fff; }
+.float-card { position: absolute; background: #fff; border: 1px solid $border-color; border-radius: 1rem; padding: .75rem 1rem; box-shadow: var(--mp-shadow); font-size: .82rem; }
+
+.bento { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .bento { grid-template-columns: repeat(6, 1fr); } .bento .span-4 { grid-column: span 4; } .bento .span-3 { grid-column: span 3; } .bento .span-2 { grid-column: span 2; } }
+.bento .card { padding: 1.75rem; height: 100%; }
+.bento .card.feature-dark { background: #0F172A; color: #CBD5E1; border-color: #0F172A; }
+.bento .card.feature-dark h3 { color: #fff; }
+.feature h3 { font-size: 1.1rem; font-weight: 700; margin: 1rem 0 .4rem; }
+.feature p { color: #475569; margin: 0; }
+
+.service-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border-radius: 999px; background: #fff; border: 1px solid $border-color; font-weight: 600; font-size: .88rem; color: #334155; box-shadow: var(--mp-shadow-sm); }
+.service-chip i { color: $primary; }
+
+.step-number { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: inline-grid; place-items: center; font-weight: 800; color: #fff; background: var(--mp-gradient); box-shadow: 0 4px 12px rgba(234, 88, 12, .3); }
+.cta-band { border-radius: $border-radius-xl; padding: 3.5rem 2rem; color: #fff; text-align: center; background: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .15), transparent 40%), radial-gradient(circle at 85% 100%, rgba(249, 115, 22, .4), transparent 50%), linear-gradient(135deg, #0F172A 0%, #1E293B 100%); box-shadow: var(--mp-shadow-lg); }
+.cta-band h2 { color: #fff; font-weight: 800; }
+.prose { max-width: 780px; }
+.prose h2 { font-weight: 800; font-size: 1.35rem; margin-top: 2.25rem; }
+.prose p, .prose li { color: #334155; }
+.page-hero { padding: 4rem 0 2.5rem; background: radial-gradient(700px 300px at 0% 0%, rgba(249, 115, 22, .07), transparent 60%), #F8FAFC; border-bottom: 1px solid $border-color; }
+.site-footer { background: #0F172A; color: #94A3B8; }
+.site-footer h6 { color: #fff; font-weight: 700; }
+.site-footer a { color: #CBD5E1; }
+.site-footer a:hover { color: #fff; }
+
+// Scroll reveal (subtle): elements with .reveal fade up once visible (see RevealDirective).
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.reveal.revealed { opacity: 1; transform: none; }
+
+// ---------- Toasts, logs, misc ----------
+.toast-stack { position: fixed; right: 1rem; bottom: 1rem; z-index: 1090; display: flex; flex-direction: column; gap: .5rem; max-width: calc(100vw - 2rem); }
+.toast { border-radius: .8rem; box-shadow: var(--mp-shadow-lg); }
+pre.log { background: #0F172A; color: #E2E8F0; padding: 1rem 1.1rem; border-radius: .8rem; max-height: 360px; overflow: auto; font-size: .8rem; line-height: 1.55; }
+.nav-tabs .nav-link { font-weight: 600; color: $secondary; }
+.nav-tabs .nav-link.active { color: $primary; }
+.progress { height: .6rem; border-radius: 999px; background: #EEF2F7; }
+.progress-bar { background: var(--mp-gradient); }
+
+@keyframes mp-pulse {
+  0% { box-shadow: 0 0 0 0 rgba($success, .45); }
+  70% { box-shadow: 0 0 0 .5rem rgba($success, 0); }
+  100% { box-shadow: 0 0 0 0 rgba($success, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

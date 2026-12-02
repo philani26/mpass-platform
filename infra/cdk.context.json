@@ -1,0 +1,14 @@
+{
+  "availability-zones:account=286801154378:region=eu-north-1": [
+    "eu-north-1a",
+    "eu-north-1b",
+    "eu-north-1c"
+  ],
+  "cc-api-provider:account=286801154378:expectedMatchCount=exactly-one:propertiesToReturn.0=PrefixListId:propertyMatch.PrefixListName=com.amazonaws.global.cloudfront.origin-facing:region=eu-north-1:typeName=AWS$:$:EC2$:$:PrefixList": [
+    {
+      "PrefixListId": "pl-fab65393",
+      "Identifier": "pl-fab65393"
+    }
+  ],
+  "ssm:account=286801154378:parameterName=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-arm64:region=eu-north-1": "ami-0d7960a3351f9f8d0"
+}
